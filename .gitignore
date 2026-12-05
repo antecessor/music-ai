@@ -1,0 +1,32 @@
+# OS / editor
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.Python
+
+# Score / MusicXML / compressed MusicXML — never commit
+*.xml
+*.musicxml
+*.mxl
+*.mscz
+*.mscx
+
+# Scans / books / rendered pages
+*.pdf
+.tmp_preview/
+.sheet2xml_*/
+**/page_*.png
+
+# Local temp outputs
+/tmp/
+*.log
