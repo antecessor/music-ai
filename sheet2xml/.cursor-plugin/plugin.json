@@ -1,0 +1,35 @@
+{
+  "name": "sheet2xml",
+  "displayName": "sheet2xml",
+  "version": "0.2.0",
+  "description": "Convert sheet music PDFs and images to MusicXML for MuseScore",
+  "author": {
+    "name": "antecessor"
+  },
+  "homepage": "https://github.com/antecessor/music-ai",
+  "repository": "https://github.com/antecessor/music-ai",
+  "license": "MIT",
+  "keywords": [
+    "musicxml",
+    "musescore",
+    "sheet-music",
+    "omr",
+    "pdf",
+    "tablature"
+  ],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "mcpServers": "./mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "OPENAI_API_KEY": {
+        "type": "string",
+        "title": "OpenAI API key",
+        "description": "API key for vision transcription of PDFs and images"
+      }
+    },
+    "required": ["OPENAI_API_KEY"]
+  }
+}

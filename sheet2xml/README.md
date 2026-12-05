@@ -1,6 +1,6 @@
 # sheet2xml
 
-Convert any sheet-music **PDF**, **book page**, or **image** to **MusicXML** (`.musicxml` / `.mxl`) for MuseScore.
+Convert any sheet-music **PDF**, **book**, or **image** to **MusicXML** (`.musicxml` / `.mxl`) for MuseScore.
 
 ```bash
 export OPENAI_API_KEY=sk-...
@@ -11,27 +11,20 @@ export OPENAI_API_KEY=sk-...
 ```bash
 cd sheet2xml
 
-# PDF / book → MusicXML
 uv run sheet2xml --from-pdf ~/Downloads/book.pdf --pages 2-4 -o out.musicxml --mxl
-
-# Images → MusicXML
 uv run sheet2xml --from-images page1.png page2.png -o out.musicxml --mxl
-
-# Optional: title / hint / keep intermediate JSON
-uv run sheet2xml --from-pdf book.pdf --pages 5-7 \
-  -o piece.musicxml --mxl \
-  --title "Piece" --hint "key Em, 4/4" \
-  --save-json piece.json
 ```
 
 ### mise
 
 ```bash
 cd sheet2xml
-mise install   # python + uv from mise.toml
+mise install
 
 mise exec -- uv run sheet2xml --from-pdf ~/Downloads/book.pdf --pages 2-4 -o out.musicxml --mxl
 mise exec -- uv run sheet2xml --from-images page1.png page2.png -o out.musicxml --mxl
 ```
 
-Use `--pages` for multi-piece books. Review the MusicXML in MuseScore before use.
+### Cursor plugin
+
+Import this `sheet2xml` folder in **Customize → Plugins → Import from Disk**, set `OPENAI_API_KEY`, then use **`/convert-sheet`** or ask the agent to convert a PDF/images (MCP: `convert_pdf`, `convert_images`, `convert_json`).

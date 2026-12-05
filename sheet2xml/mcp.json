@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "sheet2xml": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CURSOR_PLUGIN_ROOT}",
+        "sheet2xml-mcp"
+      ],
+      "env": {
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+      }
+    }
+  }
+}

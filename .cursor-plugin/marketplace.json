@@ -1,0 +1,16 @@
+{
+  "name": "music-ai",
+  "owner": {
+    "name": "antecessor"
+  },
+  "metadata": {
+    "description": "Sheet music tools for Cursor"
+  },
+  "plugins": [
+    {
+      "name": "sheet2xml",
+      "source": "sheet2xml",
+      "description": "Convert sheet music PDFs and images to MusicXML for MuseScore"
+    }
+  ]
+}
