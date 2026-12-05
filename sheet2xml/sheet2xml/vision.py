@@ -89,10 +89,10 @@ def _transcribe_batch(
 ) -> dict[str, Any]:
     detail = _image_detail(model)
     user_text = (
-        "Transcribe every visible musical measure from these page image(s) of a guitar "
-        "notation+TAB score into the JSON schema. Prefer TAB frets. "
-        "Ensure each measure's durations sum to the printed time signature's beats "
-        f"(often 4 or 3). Continue measure numbering from {start_measure} unless "
+        "Transcribe every visible musical measure from these sheet-music page image(s) "
+        "into the JSON schema. Prefer TAB frets when a TAB staff is present. "
+        "Ensure each measure's durations match the printed time signature. "
+        f"Continue measure numbering from {start_measure} unless "
         "printed measure numbers clearly say otherwise."
     )
     if hint:

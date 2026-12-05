@@ -72,7 +72,7 @@ def render_pdf_pages(
         page = doc[i]
         bitmap = page.render(scale=scale)
         pil = bitmap.to_pil()
-        # Flatten to RGB PNG (CamScanner scans are often RGB already)
+        # Flatten to RGB PNG for consistent vision input
         if pil.mode not in ("RGB", "L"):
             pil = pil.convert("RGB")
         dest = out_dir / f"page_{i + 1:03d}.png"

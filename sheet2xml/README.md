@@ -1,8 +1,8 @@
 # sheet2xml
 
-Turn guitar **notation + TAB** PDFs/scans (Armik / Toledo-style) into **MusicXML** you can open in MuseScore.
+Convert **sheet music** from PDFs or images into **MusicXML** you can open in MuseScore.
 
-Uses **GPT-6 Astra** by default — currently the strongest general vision model on sheet-music OMR benchmarks — with TAB frets as ground truth. Classical OMR (Audiveris, oemer) is weak on dual notation+TAB guitar books; this pipeline is built for that layout.
+Works with scanned books, phone photos, and page screenshots. Best results today are on **standard notation + guitar TAB** layouts (treble staff above, 6-line TAB below). Uses **GPT-6 Astra** by default for vision transcription, with TAB frets as ground truth when present.
 
 ## Quick start
 
@@ -12,48 +12,40 @@ python3 -m pip install -r requirements.txt
 
 export OPENAI_API_KEY=sk-...
 
-# From a PDF (Armik book example — convert one piece at a time)
-./run --from-pdf ~/Downloads/Armik_book3.pdf --pages 2 \
-  -o ../por-soleares-6.musicxml --mxl \
-  --title "Por Soleares #6" --artist "Armik" \
-  --save-json /tmp/por-soleares-6.json \
-  --hint "3/4 Soleares, picado triplets, standard tuning"
+# From a PDF (convert one piece / page range at a time)
+./run --from-pdf ~/Downloads/my-book.pdf --pages 2-4 \
+  -o ../piece.musicxml --mxl \
+  --title "Piece Title" --artist "Composer" \
+  --save-json /tmp/piece.json \
+  --hint "key Em, 4/4, standard tuning"
 
-# From screenshots
+# From page images
 ./run --from-images page1.png page2.png \
-  -o ../my-solo.musicxml --mxl \
-  --title "My Solo" --artist "Armik" --tempo 176 \
-  --save-json /tmp/score.json
+  -o ../piece.musicxml --mxl \
+  --title "Piece Title" --tempo 120 \
+  --save-json /tmp/piece.json
 
 # Offline: intermediate JSON → MusicXML (no API key)
-./run --from-json examples/toledo-solo.json -o ../out.musicxml --mxl
+./run --from-json examples/example-solo.json -o ../out.musicxml --mxl
 ```
 
-### Armik Guitar Courses Volume 3 (`Armik_book3.pdf`)
-
-| Track | Piece | Typical pages\* |
-|------:|-------|-----------------|
-| 2 | Por Soleares 6 | after cover |
-| 3 | Guitar Solo 10 | … |
-| 15 | Toledo – Solo | late in book |
-
-\*Page 1 is the TOC. Use `--pages` for one piece; do **not** dump all 51 pages into one MusicXML (mixed titles / 3/4 vs 4/4).
-
-Keep rendered previews while tuning:
+Keep rendered page previews while tuning:
 
 ```bash
-./run --from-pdf ~/Downloads/Armik_book3.pdf --pages 2 \
-  --keep-pages /tmp/armik_p2 --batch-size 1 \
+./run --from-pdf ~/Downloads/my-book.pdf --pages 5 \
+  --keep-pages /tmp/score_pages --batch-size 1 \
   -o /tmp/out.musicxml --save-json /tmp/out.json
 ```
 
+Tip: multi-piece books often mix titles and time signatures — use `--pages` per piece instead of dumping an entire volume into one file.
+
 ## What it expects
 
-- Treble staff **above**, 6-line **TAB** below  
-- Chord symbols, boxed sections, repeats, endings, segno/coda, trills, triplets, slides  
-- Time signatures **4/4 or 3/4** (common in this catalog)  
+- Printed or scanned sheet music (PDF or PNG/JPEG)
+- For guitar scores: treble staff **above**, 6-line **TAB** below when both are present
+- Chord symbols, boxed sections, repeats, endings, segno/coda, trills, triplets, slides
 
-TAB frets are treated as ground truth.
+When TAB is present, frets are treated as ground truth.
 
 ## Environment
 
@@ -69,17 +61,17 @@ TAB frets are treated as ground truth.
 ```bash
 ./run --print-schema
 ./run --from-json score.json -o out.musicxml --mxl
-./run --from-pdf book.pdf --pages 15-17 -o out.musicxml --mxl --hint "Toledo Solo, Em"
+./run --from-pdf book.pdf --pages 15-17 -o out.musicxml --mxl --hint "Em, 4/4"
 ./run --from-images a.png b.png -o out.musicxml --save-json score.json --model gpt-6-astra
 ```
 
 Useful flags: `--dpi 220` (PDF), `--batch-size 1` (hardest pages), `--reasoning-effort high`.
 
-## Technique notes
+## How it works
 
 1. **Render** PDF pages at high DPI (`pypdfium2`).  
-2. **Vision** (`gpt-6-astra`, image detail `original`) → editable TAB-centric JSON, **2 pages per call** by default.  
-3. **Merge** batches, validate bar durations, emit MusicXML 3.1 (notation + TAB).  
+2. **Vision** (`gpt-6-astra`, image detail `original`) → editable score JSON, a few pages per call.  
+3. **Merge** batches, validate bar durations, emit MusicXML 3.1 (notation + TAB when applicable).  
 4. Fix bad bars in JSON, then `--from-json` again.
 
 Always review in MuseScore before performing or sharing. Personal transcription helper — does **not** claim copyright on transcribed works.

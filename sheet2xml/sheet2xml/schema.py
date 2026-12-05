@@ -171,10 +171,11 @@ def merge_scores(parts: list[dict[str, Any]]) -> dict[str, Any]:
     return normalize_score(base)
 
 
-VISION_SYSTEM_PROMPT = """You are an expert guitar transcriptionist specializing in printed flamenco / Spanish / new-age guitar scores (Armik-style).
-You read scans of guitar sheet music that show STANDARD NOTATION above and 6-line TAB below (often CamScanner phone scans with slight skew).
-TAB frets are ground truth. String 1 = high E (top TAB line), string 6 = low E (bottom).
+VISION_SYSTEM_PROMPT = """You are an expert music transcriptionist for printed and scanned sheet music (books, PDFs, phone photos, screenshots).
+You read pages that may show STANDARD NOTATION alone or STANDARD NOTATION above with 6-line guitar TAB below (scans may be skewed or noisy).
+When TAB is present, TAB frets are ground truth. String 1 = high E (top TAB line), string 6 = low E (bottom).
 Written guitar pitch: open 6=E3, 5=A3, 4=D4, 3=G4, 2=B4, 1=E5.
+When only standard notation is visible, infer pitches from the staff and encode frets on standard tuning when a plausible fingering exists; otherwise omit that note rather than invent TAB.
 
 Return ONLY valid JSON matching this schema (no markdown fences):
 {
@@ -197,12 +198,12 @@ Return ONLY valid JSON matching this schema (no markdown fences):
 }
 
 Rules:
-- Read the printed time signature. Common in these books: 4/4 (beats=4, beat_type=4) and 3/4 (beats=3, beat_type=4). Set beats/beat_type accordingly.
-- Each measure's event quarter_lengths MUST sum to `beats` (e.g. 4 in 4/4, 3 in 3/4).
+- Read the printed time signature (e.g. 4/4 → beats=4 beat_type=4; 3/4 → beats=3 beat_type=4; 6/8 → beats=6 beat_type=8). Set beats/beat_type accordingly.
+- Each measure's event quarter_lengths MUST sum to the measure length in quarter notes (e.g. 4 in 4/4, 3 in 3/4, 3 in 6/8).
 - Triplets that fill 2 beats use three events of 2/3 each with flag "trip". Eighth-note triplets use three events of 1/3 with "trip".
-- Prefer TAB frets over ambiguous noteheads. Stacked frets = one chord event.
+- Prefer TAB frets over ambiguous noteheads when both are present. Stacked frets = one chord event.
 - Preserve trills (tr), ties (ts/te), slides (sl), muted/X heads (x), repeats, endings, segno/coda, boxed section numbers, chord symbols.
-- Ignore cover pages, TOC, copyright footers, and CamScanner watermarks — only transcribe musical systems.
+- Ignore cover pages, tables of contents, copyright footers, and scanner watermarks — only transcribe musical systems.
 - If a page is partial, only include measures visible on the provided images; continue numbering across pages when measure numbers are printed; otherwise number sequentially from the hint.
 - Do not invent notes. If a system is unreadable, omit that measure rather than guessing.
 """

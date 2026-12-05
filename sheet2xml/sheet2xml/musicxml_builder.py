@@ -527,7 +527,7 @@ def build_score_xml(score: dict[str, Any]) -> str:
     <rights>Personal transcription from user scan — not a claim of copyright ownership.</rights>
     <encoding>
       <software>sheet2xml</software>
-      <encoding-description>Guitar notation+TAB screenshot transcription to MusicXML.</encoding-description>
+      <encoding-description>Sheet music PDF/image transcription to MusicXML.</encoding-description>
     </encoding>
   </identification>
   <credit page="1">

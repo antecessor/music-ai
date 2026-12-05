@@ -22,9 +22,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="sheet2xml",
         description=(
-            "Turn guitar notation+TAB PDFs/screenshots (or intermediate JSON) into MusicXML. "
-            "Designed for Armik-style scores (standard staff + TAB). "
-            f"Default vision model: {DEFAULT_MODEL} (best available OMR-capable GPT)."
+            "Convert sheet music from PDFs, page images, or intermediate JSON into MusicXML. "
+            "Works with scanned books and screenshots; strongest on notation + guitar TAB. "
+            f"Default vision model: {DEFAULT_MODEL}."
         ),
     )
     p.add_argument("--version", action="version", version=f"sheet2xml {__version__}")
